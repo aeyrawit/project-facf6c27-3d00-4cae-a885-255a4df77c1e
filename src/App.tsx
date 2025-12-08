@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import HospitalDashboard from "./pages/hospital/HospitalDashboard";
+import CheckEligibility from "./pages/hospital/CheckEligibility";
 import BackofficeDashboard from "./pages/backoffice/BackofficeDashboard";
 import HRDashboard from "./pages/hr/HRDashboard";
 import EmployeeDashboard from "./pages/employee/EmployeeDashboard";
@@ -22,6 +23,7 @@ const App = () => (
           <Route path="/" element={<Index />} />
           {/* Hospital Portal */}
           <Route path="/hospital" element={<HospitalDashboard />} />
+          <Route path="/hospital/eligibility" element={<CheckEligibility />} />
           <Route path="/hospital/*" element={<HospitalDashboard />} />
           {/* Back Office Portal */}
           <Route path="/backoffice" element={<BackofficeDashboard />} />
