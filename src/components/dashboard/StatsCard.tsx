@@ -15,11 +15,11 @@ interface StatsCardProps {
 }
 
 const variantStyles = {
-  default: "bg-muted/50 text-muted-foreground",
-  primary: "bg-primary/10 text-primary",
-  success: "bg-success/10 text-success",
-  warning: "bg-warning/10 text-warning",
-  destructive: "bg-destructive/10 text-destructive",
+  default: "bg-secondary text-muted-foreground",
+  primary: "bg-primary/15 text-primary",
+  success: "bg-success/15 text-success",
+  warning: "bg-warning/15 text-warning",
+  destructive: "bg-destructive/15 text-destructive",
 };
 
 export function StatsCard({
@@ -31,18 +31,18 @@ export function StatsCard({
   variant = "default",
 }: StatsCardProps) {
   return (
-    <Card variant="fluent" className="overflow-hidden">
-      <CardContent className="p-4">
+    <Card variant="elevated" className="overflow-hidden">
+      <CardContent className="p-5">
         <div className="flex items-start justify-between">
-          <div className="space-y-1">
-            <p className="text-sm text-muted-foreground">{title}</p>
-            <p className="text-2xl font-semibold tracking-tight">{value}</p>
+          <div className="space-y-2">
+            <p className="text-sm text-muted-foreground font-medium">{title}</p>
+            <p className="text-3xl font-bold tracking-tight">{value}</p>
             {(subtitle || trend) && (
               <div className="flex items-center gap-2 text-xs">
                 {trend && (
                   <span
                     className={cn(
-                      "flex items-center gap-0.5",
+                      "flex items-center gap-0.5 font-medium",
                       trend.isPositive ? "text-success" : "text-destructive"
                     )}
                   >
@@ -60,8 +60,8 @@ export function StatsCard({
               </div>
             )}
           </div>
-          <div className={cn("p-2 rounded-md", variantStyles[variant])}>
-            <Icon className="w-5 h-5" />
+          <div className={cn("p-3 rounded-2xl", variantStyles[variant])}>
+            <Icon className="w-6 h-6" />
           </div>
         </div>
       </CardContent>

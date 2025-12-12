@@ -1,113 +1,121 @@
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@300;400;500;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Fluent Design System - Healthcare Benefits Management */
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap');
-
 @layer base {
   :root {
-    /* Fluent Design Colors */
-    --background: 210 20% 98%;
-    --foreground: 210 24% 16%;
+    /* Google Material Design 3 Color System - Light */
+    --background: 0 0% 98%;
+    --foreground: 213 13% 16%;
 
     --card: 0 0% 100%;
-    --card-foreground: 210 24% 16%;
+    --card-foreground: 213 13% 16%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 210 24% 16%;
+    --popover-foreground: 213 13% 16%;
 
-    /* Microsoft Blue Primary */
-    --primary: 207 90% 54%;
+    --primary: 217 91% 60%;
     --primary-foreground: 0 0% 100%;
 
-    /* Fluent Secondary */
-    --secondary: 210 16% 93%;
-    --secondary-foreground: 210 24% 16%;
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 213 13% 16%;
 
-    --muted: 210 16% 96%;
-    --muted-foreground: 210 12% 45%;
+    --muted: 220 14% 96%;
+    --muted-foreground: 215 13% 45%;
 
-    /* Fluent Accent */
-    --accent: 207 90% 54%;
+    --accent: 263 70% 58%;
     --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 84% 60%;
+    --destructive: 4 90% 58%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 210 18% 87%;
-    --input: 210 18% 87%;
-    --ring: 207 90% 54%;
-
-    --radius: 0.375rem;
-
-    /* Fluent Specific */
-    --fluent-acrylic: 0 0% 100% / 0.7;
-    --fluent-mica: 210 20% 98% / 0.8;
-    --fluent-shadow: 0 2px 4px hsl(210 24% 16% / 0.08), 0 8px 16px hsl(210 24% 16% / 0.04);
-    --fluent-shadow-lg: 0 8px 16px hsl(210 24% 16% / 0.12), 0 16px 32px hsl(210 24% 16% / 0.08);
-
-    /* Status Colors */
     --success: 142 71% 45%;
     --success-foreground: 0 0% 100%;
-    --warning: 38 92% 50%;
+
+    --warning: 36 100% 50%;
     --warning-foreground: 0 0% 100%;
-    --info: 207 90% 54%;
+
+    --info: 199 89% 48%;
     --info-foreground: 0 0% 100%;
 
-    /* Portal Colors */
-    --hospital: 207 90% 54%;
-    --backoffice: 262 83% 58%;
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 217 91% 60%;
+
+    --radius: 1rem;
+
+    /* Portal Colors - Vibrant Google-style */
+    --hospital: 199 89% 48%;
+    --backoffice: 263 70% 58%;
     --hr: 142 71% 45%;
-    --employee: 38 92% 50%;
+    --employee: 340 82% 52%;
 
     /* Sidebar */
-    --sidebar-background: 210 24% 16%;
-    --sidebar-foreground: 210 16% 93%;
-    --sidebar-primary: 207 90% 54%;
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 213 13% 16%;
+    --sidebar-primary: 217 91% 60%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 210 20% 25%;
-    --sidebar-accent-foreground: 210 16% 93%;
-    --sidebar-border: 210 18% 30%;
-    --sidebar-ring: 207 90% 54%;
+    --sidebar-accent: 220 14% 96%;
+    --sidebar-accent-foreground: 213 13% 16%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217 91% 60%;
+
+    /* Google Material Shadows */
+    --shadow-elevation-1: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-elevation-2: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+    --shadow-elevation-3: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+    --shadow-elevation-4: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+    --shadow-elevation-5: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
   }
 
   .dark {
-    --background: 210 24% 8%;
-    --foreground: 210 16% 93%;
+    --background: 213 13% 10%;
+    --foreground: 210 40% 98%;
 
-    --card: 210 24% 12%;
-    --card-foreground: 210 16% 93%;
+    --card: 213 13% 14%;
+    --card-foreground: 210 40% 98%;
 
-    --popover: 210 24% 12%;
-    --popover-foreground: 210 16% 93%;
+    --popover: 213 13% 14%;
+    --popover-foreground: 210 40% 98%;
 
-    --primary: 207 90% 60%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 217 91% 65%;
+    --primary-foreground: 213 13% 10%;
 
-    --secondary: 210 20% 18%;
-    --secondary-foreground: 210 16% 93%;
+    --secondary: 213 13% 18%;
+    --secondary-foreground: 210 40% 98%;
 
-    --muted: 210 20% 15%;
-    --muted-foreground: 210 12% 60%;
+    --muted: 213 13% 18%;
+    --muted-foreground: 215 20% 65%;
 
-    --accent: 207 90% 60%;
+    --accent: 263 70% 65%;
     --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 72% 51%;
+    --destructive: 4 90% 65%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 210 18% 22%;
-    --input: 210 18% 22%;
-    --ring: 207 90% 60%;
+    --success: 142 71% 55%;
+    --success-foreground: 0 0% 100%;
 
-    --fluent-acrylic: 210 24% 12% / 0.8;
-    --fluent-mica: 210 24% 8% / 0.9;
+    --warning: 36 100% 55%;
+    --warning-foreground: 0 0% 100%;
 
-    --sidebar-background: 210 24% 6%;
-    --sidebar-foreground: 210 16% 93%;
-    --sidebar-accent: 210 20% 15%;
-    --sidebar-border: 210 18% 18%;
+    --info: 199 89% 55%;
+    --info-foreground: 0 0% 100%;
+
+    --border: 213 13% 22%;
+    --input: 213 13% 22%;
+    --ring: 217 91% 65%;
+
+    --sidebar-background: 213 13% 12%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 217 91% 65%;
+    --sidebar-primary-foreground: 213 13% 10%;
+    --sidebar-accent: 213 13% 18%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 213 13% 22%;
+    --sidebar-ring: 217 91% 65%;
   }
 }
 
@@ -116,126 +124,127 @@
     @apply border-border;
   }
 
-  html {
-    font-family: 'Noto Sans Thai', 'Segoe UI', system-ui, -apple-system, sans-serif;
-  }
-
   body {
     @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /* Custom Scrollbar - Minimal */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground) / 0.3);
+    border-radius: 9999px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.5);
   }
 }
 
 @layer components {
-  /* Fluent Acrylic Effect */
-  .fluent-acrylic {
-    @apply bg-white/70 backdrop-blur-xl;
-    background: linear-gradient(
-      180deg,
-      hsl(var(--fluent-acrylic)) 0%,
-      hsl(0 0% 100% / 0.6) 100%
-    );
+  /* Google Material Chip */
+  .material-chip {
+    @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium transition-all;
+    @apply bg-secondary text-secondary-foreground hover:bg-secondary/80;
   }
 
-  .dark .fluent-acrylic {
-    @apply bg-card/80;
-    background: linear-gradient(
-      180deg,
-      hsl(var(--fluent-acrylic)) 0%,
-      hsl(210 24% 10% / 0.7) 100%
-    );
+  .material-chip-selected {
+    @apply bg-primary/15 text-primary border-2 border-primary;
   }
 
-  /* Fluent Mica Effect */
-  .fluent-mica {
-    @apply backdrop-blur-2xl;
-    background: hsl(var(--fluent-mica));
+  /* FAB (Floating Action Button) */
+  .fab {
+    @apply w-14 h-14 rounded-2xl shadow-elevation-3 flex items-center justify-center;
+    @apply bg-primary text-primary-foreground hover:shadow-elevation-4 transition-all;
+    @apply active:scale-95;
   }
 
-  /* Fluent Card */
-  .fluent-card {
-    @apply bg-card rounded-md border border-border/50;
-    box-shadow: var(--fluent-shadow);
+  .fab-extended {
+    @apply h-14 px-6 rounded-2xl shadow-elevation-3 flex items-center justify-center gap-2;
+    @apply bg-primary text-primary-foreground hover:shadow-elevation-4 transition-all;
+    @apply active:scale-95 font-medium;
   }
 
-  /* Fluent Elevated Card */
-  .fluent-card-elevated {
-    @apply bg-card rounded-md;
-    box-shadow: var(--fluent-shadow-lg);
+  /* Surface styles */
+  .surface-container {
+    @apply bg-card rounded-3xl;
   }
 
-  /* Status Badge Styles */
-  .status-approved {
-    @apply bg-success/10 text-success border-success/20;
+  .surface-container-low {
+    @apply bg-secondary/50 rounded-3xl;
   }
 
-  .status-pending {
-    @apply bg-warning/10 text-warning border-warning/20;
+  .surface-container-high {
+    @apply bg-card rounded-3xl shadow-elevation-2;
   }
 
-  .status-rejected {
-    @apply bg-destructive/10 text-destructive border-destructive/20;
+  /* Material Navigation Rail */
+  .nav-rail-item {
+    @apply flex flex-col items-center gap-1 py-2 px-4 rounded-2xl transition-all;
+    @apply text-muted-foreground hover:bg-secondary hover:text-foreground;
   }
 
-  .status-info {
-    @apply bg-info/10 text-info border-info/20;
+  .nav-rail-item-active {
+    @apply bg-primary/15 text-primary;
   }
 
-  /* Compact Table */
-  .compact-table {
-    @apply text-sm;
-  }
-
-  .compact-table th {
-    @apply px-3 py-2 font-semibold text-muted-foreground bg-muted/50;
-  }
-
-  .compact-table td {
-    @apply px-3 py-2;
-  }
-
-  /* Portal Header Accent */
-  .portal-hospital {
-    @apply border-l-4 border-l-[hsl(var(--hospital))];
-  }
-
-  .portal-backoffice {
-    @apply border-l-4 border-l-[hsl(var(--backoffice))];
-  }
-
-  .portal-hr {
-    @apply border-l-4 border-l-[hsl(var(--hr))];
-  }
-
-  .portal-employee {
-    @apply border-l-4 border-l-[hsl(var(--employee))];
+  /* Search bar */
+  .search-bar {
+    @apply flex items-center gap-3 h-12 px-4 rounded-full bg-secondary;
+    @apply text-muted-foreground transition-all;
+    @apply focus-within:bg-card focus-within:shadow-elevation-2 focus-within:ring-1 focus-within:ring-border;
   }
 }
 
 @layer utilities {
-  /* Fluent Focus Ring */
-  .fluent-focus {
-    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  /* Material State Layers */
+  .state-layer-hover {
+    @apply hover:bg-foreground/8;
   }
 
-  /* Text Truncate */
-  .text-truncate {
-    @apply truncate overflow-hidden whitespace-nowrap;
+  .state-layer-pressed {
+    @apply active:bg-foreground/12;
   }
 
-  /* Scrollbar Styling */
-  .fluent-scrollbar::-webkit-scrollbar {
-    @apply w-2 h-2;
+  .state-layer-focus {
+    @apply focus:bg-foreground/12;
   }
 
-  .fluent-scrollbar::-webkit-scrollbar-track {
-    @apply bg-transparent;
+  /* Shadow utilities */
+  .shadow-elevation-1 {
+    box-shadow: var(--shadow-elevation-1);
   }
 
-  .fluent-scrollbar::-webkit-scrollbar-thumb {
-    @apply bg-border rounded-full;
+  .shadow-elevation-2 {
+    box-shadow: var(--shadow-elevation-2);
   }
 
-  .fluent-scrollbar::-webkit-scrollbar-thumb:hover {
-    @apply bg-muted-foreground/50;
+  .shadow-elevation-3 {
+    box-shadow: var(--shadow-elevation-3);
+  }
+
+  .shadow-elevation-4 {
+    box-shadow: var(--shadow-elevation-4);
+  }
+
+  .shadow-elevation-5 {
+    box-shadow: var(--shadow-elevation-5);
+  }
+
+  /* Safe area for PWA */
+  .safe-area-inset-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .safe-area-inset-top {
+    padding-top: env(safe-area-inset-top, 0px);
   }
 }

@@ -72,44 +72,44 @@ const mockClaims: Claim[] = [
 export default function BackofficeDashboard() {
   return (
     <PortalLayout portalType="backoffice">
-      <div className="space-y-4 animate-fade-in">
+      <div className="space-y-6 animate-fade-in">
         {/* Page Header */}
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-xl font-semibold">ศูนย์ควบคุม Back Office</h1>
+            <h1 className="text-2xl font-bold">ศูนย์ควบคุม Back Office</h1>
             <p className="text-sm text-muted-foreground">
               TPA Management Console • วันที่ 15 ม.ค. 2567
             </p>
           </div>
-          <div className="flex gap-2">
-            <Button variant="fluent-outline" className="gap-2">
+          <div className="flex gap-3">
+            <Button variant="tonal" className="gap-2">
               <Volume2 className="w-4 h-4" />
               เปิดเสียงแจ้งเตือน
             </Button>
-            <Button variant="fluent" className="gap-2">
+            <Button variant="filled" className="gap-2">
               <Zap className="w-4 h-4" />
               เคสเร่งด่วน
-              <Badge variant="destructive" className="ml-1">3</Badge>
+              <Badge variant="filled-destructive" className="ml-1">3</Badge>
             </Button>
           </div>
         </div>
 
         {/* Urgent Alert Banner */}
-        <Card variant="fluent" className="border-l-4 border-l-destructive bg-destructive/5">
-          <CardContent className="p-4">
+        <Card variant="outlined" className="border-l-4 border-l-destructive bg-destructive/5">
+          <CardContent className="p-5">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <div className="p-2 bg-destructive/10 rounded-md">
-                  <AlertTriangle className="w-5 h-5 text-destructive animate-pulse-subtle" />
+              <div className="flex items-center gap-4">
+                <div className="p-3 bg-destructive/15 rounded-2xl">
+                  <AlertTriangle className="w-6 h-6 text-destructive animate-pulse" />
                 </div>
                 <div>
-                  <p className="font-semibold text-destructive">3 เคสใกล้เกิน SLA</p>
+                  <p className="font-bold text-destructive">3 เคสใกล้เกิน SLA</p>
                   <p className="text-sm text-muted-foreground">
                     ต้องดำเนินการภายใน 2 ชั่วโมง
                   </p>
                 </div>
               </div>
-              <Button variant="destructive" size="sm">
+              <Button variant="destructive">
                 ดำเนินการทันที
               </Button>
             </div>
@@ -117,7 +117,7 @@ export default function BackofficeDashboard() {
         </Card>
 
         {/* Stats Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-5">
           <StatsCard
             title="รอพิจารณา"
             value="28"
@@ -153,18 +153,18 @@ export default function BackofficeDashboard() {
         </div>
 
         {/* Main Content Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
           {/* Pending Queue */}
-          <Card variant="fluent" className="lg:col-span-2">
+          <Card variant="elevated" className="lg:col-span-2">
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between">
                 <CardTitle className="text-base flex items-center gap-2">
-                  <Clock className="w-4 h-4 text-warning" />
+                  <Clock className="w-5 h-5 text-warning" />
                   คิวรอพิจารณา
                 </CardTitle>
                 <div className="flex gap-2">
                   <Badge variant="pending">Pre-auth 12</Badge>
-                  <Badge variant="info">Claim 16</Badge>
+                  <Badge variant="processing">Claim 16</Badge>
                 </div>
               </div>
             </CardHeader>
@@ -174,31 +174,31 @@ export default function BackofficeDashboard() {
           </Card>
 
           {/* Right Sidebar */}
-          <div className="space-y-4">
+          <div className="space-y-5">
             {/* SLA Performance */}
-            <Card variant="fluent">
+            <Card variant="elevated">
               <CardHeader className="pb-3">
                 <CardTitle className="text-base">SLA Performance</CardTitle>
               </CardHeader>
-              <CardContent className="space-y-4">
+              <CardContent className="space-y-5">
                 <div>
                   <div className="flex justify-between text-sm mb-2">
                     <span>Pre-auth (4 ชม.)</span>
-                    <span className="font-medium text-success">95%</span>
+                    <span className="font-bold text-success">95%</span>
                   </div>
                   <Progress value={95} className="h-2" />
                 </div>
                 <div>
                   <div className="flex justify-between text-sm mb-2">
                     <span>Claim Review (24 ชม.)</span>
-                    <span className="font-medium text-success">92%</span>
+                    <span className="font-bold text-success">92%</span>
                   </div>
                   <Progress value={92} className="h-2" />
                 </div>
                 <div>
                   <div className="flex justify-between text-sm mb-2">
                     <span>Payment (48 ชม.)</span>
-                    <span className="font-medium text-warning">78%</span>
+                    <span className="font-bold text-warning">78%</span>
                   </div>
                   <Progress value={78} className="h-2" />
                 </div>
@@ -206,32 +206,32 @@ export default function BackofficeDashboard() {
             </Card>
 
             {/* Fraud Alerts */}
-            <Card variant="fluent">
+            <Card variant="elevated">
               <CardHeader className="pb-3">
                 <div className="flex items-center justify-between">
                   <CardTitle className="text-base flex items-center gap-2">
-                    <AlertTriangle className="w-4 h-4 text-warning" />
+                    <AlertTriangle className="w-5 h-5 text-warning" />
                     แจ้งเตือนทุจริต
                   </CardTitle>
                   <Badge variant="warning">2</Badge>
                 </div>
               </CardHeader>
               <CardContent className="space-y-3">
-                <div className="p-3 rounded-md bg-warning/5 border border-warning/20">
-                  <p className="text-sm font-medium">Split Bill ที่น่าสงสัย</p>
+                <div className="p-4 rounded-2xl bg-warning/10 border border-warning/20">
+                  <p className="text-sm font-semibold">Split Bill ที่น่าสงสัย</p>
                   <p className="text-xs text-muted-foreground mt-1">
                     พบ 3 ใบเสร็จแยกในวันเดียวกัน - รพ.ABC
                   </p>
-                  <Button variant="ghost" size="compact" className="mt-2 text-warning">
+                  <Button variant="text" size="sm" className="mt-2 text-warning">
                     ตรวจสอบ
                   </Button>
                 </div>
-                <div className="p-3 rounded-md bg-warning/5 border border-warning/20">
-                  <p className="text-sm font-medium">ใช้สิทธิ์ถี่ผิดปกติ</p>
+                <div className="p-4 rounded-2xl bg-warning/10 border border-warning/20">
+                  <p className="text-sm font-semibold">ใช้สิทธิ์ถี่ผิดปกติ</p>
                   <p className="text-xs text-muted-foreground mt-1">
                     Member ID: M-1234 - 8 ครั้ง/เดือน
                   </p>
-                  <Button variant="ghost" size="compact" className="mt-2 text-warning">
+                  <Button variant="text" size="sm" className="mt-2 text-warning">
                     ตรวจสอบ
                   </Button>
                 </div>
@@ -239,7 +239,7 @@ export default function BackofficeDashboard() {
             </Card>
 
             {/* Team Workload */}
-            <Card variant="fluent">
+            <Card variant="elevated">
               <CardHeader className="pb-3">
                 <CardTitle className="text-base">ภาระงานทีม</CardTitle>
               </CardHeader>
@@ -253,11 +253,11 @@ export default function BackofficeDashboard() {
                     key={member.name}
                     className="flex items-center justify-between"
                   >
-                    <div className="flex items-center gap-2">
-                      <div className="w-7 h-7 rounded-md bg-primary/10 flex items-center justify-center text-xs font-medium text-primary">
+                    <div className="flex items-center gap-3">
+                      <div className="w-9 h-9 rounded-full bg-primary/15 flex items-center justify-center text-xs font-bold text-primary">
                         {member.avatar}
                       </div>
-                      <span className="text-sm">{member.name}</span>
+                      <span className="text-sm font-medium">{member.name}</span>
                     </div>
                     <Badge variant="secondary">{member.cases} เคส</Badge>
                   </div>

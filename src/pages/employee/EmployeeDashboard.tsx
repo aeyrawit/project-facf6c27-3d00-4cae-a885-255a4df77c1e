@@ -84,18 +84,18 @@ export default function EmployeeDashboard() {
   return (
     <div className="min-h-screen bg-background">
       {/* Mobile Header */}
-      <header className="sticky top-0 z-50 bg-card/95 backdrop-blur-sm border-b">
-        <div className="flex items-center justify-between h-14 px-4">
+      <header className="sticky top-0 z-50 bg-card shadow-elevation-1">
+        <div className="flex items-center justify-between h-16 px-4">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-md bg-employee flex items-center justify-center">
-              <Heart className="w-4 h-4 text-white" />
+            <div className="w-10 h-10 rounded-2xl bg-employee flex items-center justify-center shadow-elevation-2">
+              <Heart className="w-5 h-5 text-primary-foreground" />
             </div>
-            <span className="font-semibold">BenefitCare</span>
+            <span className="font-bold text-lg">BenefitCare</span>
           </div>
           <div className="flex items-center gap-2">
             <Button variant="ghost" size="icon" className="relative">
               <Bell className="w-5 h-5" />
-              <span className="absolute top-1 right-1 w-2 h-2 bg-destructive rounded-full" />
+              <span className="absolute top-1 right-1 w-2.5 h-2.5 bg-destructive rounded-full" />
             </Button>
             <Sheet>
               <SheetTrigger asChild>
@@ -108,25 +108,25 @@ export default function EmployeeDashboard() {
                   <SheetTitle>เมนู</SheetTitle>
                 </SheetHeader>
                 <div className="mt-6 space-y-2">
-                  <Button variant="ghost" className="w-full justify-start gap-3">
-                    <CreditCard className="w-4 h-4" />
+                  <Button variant="ghost" className="w-full justify-start gap-3 h-12">
+                    <CreditCard className="w-5 h-5" />
                     บัตรสุขภาพ
                   </Button>
-                  <Button variant="ghost" className="w-full justify-start gap-3">
-                    <FileText className="w-4 h-4" />
+                  <Button variant="ghost" className="w-full justify-start gap-3 h-12">
+                    <FileText className="w-5 h-5" />
                     เบิกค่ารักษา
                   </Button>
-                  <Button variant="ghost" className="w-full justify-start gap-3">
-                    <History className="w-4 h-4" />
+                  <Button variant="ghost" className="w-full justify-start gap-3 h-12">
+                    <History className="w-5 h-5" />
                     ประวัติการรักษา
                   </Button>
-                  <Button variant="ghost" className="w-full justify-start gap-3">
-                    <User className="w-4 h-4" />
+                  <Button variant="ghost" className="w-full justify-start gap-3 h-12">
+                    <User className="w-5 h-5" />
                     โปรไฟล์
                   </Button>
                   <hr className="my-4" />
-                  <Button variant="ghost" className="w-full justify-start gap-3 text-destructive">
-                    <LogOut className="w-4 h-4" />
+                  <Button variant="ghost" className="w-full justify-start gap-3 h-12 text-destructive">
+                    <LogOut className="w-5 h-5" />
                     ออกจากระบบ
                   </Button>
                 </div>
@@ -136,17 +136,17 @@ export default function EmployeeDashboard() {
         </div>
       </header>
 
-      <main className="pb-20 px-4 pt-4 max-w-lg mx-auto space-y-4">
+      <main className="pb-24 px-4 pt-6 max-w-lg mx-auto space-y-5">
         {/* Family Switcher */}
-        <Card variant="fluent">
-          <CardContent className="p-3">
+        <Card variant="elevated">
+          <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-                  <User className="w-5 h-5 text-primary" />
+                <div className="w-12 h-12 rounded-full bg-primary/15 flex items-center justify-center">
+                  <User className="w-6 h-6 text-primary" />
                 </div>
                 <div>
-                  <p className="font-medium">{selectedMember.name}</p>
+                  <p className="font-semibold">{selectedMember.name}</p>
                   <p className="text-xs text-muted-foreground">
                     {selectedMember.relationship}
                   </p>
@@ -154,19 +154,19 @@ export default function EmployeeDashboard() {
               </div>
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="fluent-outline" size="sm" className="gap-2">
+                  <Button variant="tonal" size="sm" className="gap-2">
                     <Users className="w-4 h-4" />
                     สลับคน
                   </Button>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent align="end">
+                <DropdownMenuContent align="end" className="w-56">
                   {familyMembers.map((member) => (
                     <DropdownMenuItem
                       key={member.id}
                       onClick={() => setSelectedMember(member)}
-                      className="gap-2"
+                      className="gap-3 py-3"
                     >
-                      <User className="w-4 h-4" />
+                      <User className="w-5 h-5" />
                       <div>
                         <p className="font-medium">{member.name}</p>
                         <p className="text-xs text-muted-foreground">
@@ -182,39 +182,39 @@ export default function EmployeeDashboard() {
         </Card>
 
         {/* Digital Health Card Preview */}
-        <Card variant="elevated" className="bg-gradient-to-br from-primary via-primary to-primary/80 text-primary-foreground overflow-hidden">
-          <CardContent className="p-4 relative">
-            <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2" />
-            <div className="absolute bottom-0 left-0 w-24 h-24 bg-white/5 rounded-full translate-y-1/2 -translate-x-1/2" />
+        <Card variant="surface-high" className="bg-gradient-to-br from-primary via-primary to-accent text-primary-foreground overflow-hidden">
+          <CardContent className="p-5 relative">
+            <div className="absolute top-0 right-0 w-40 h-40 bg-primary-foreground/5 rounded-full -translate-y-1/2 translate-x-1/2" />
+            <div className="absolute bottom-0 left-0 w-32 h-32 bg-primary-foreground/5 rounded-full translate-y-1/2 -translate-x-1/2" />
             
             <div className="relative z-10">
-              <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center justify-between mb-5">
                 <div>
                   <p className="text-xs opacity-80">บัตรสุขภาพดิจิทัล</p>
-                  <p className="font-semibold text-lg">{selectedMember.name}</p>
+                  <p className="font-bold text-xl">{selectedMember.name}</p>
                 </div>
-                <div className="w-12 h-12 bg-white rounded-md flex items-center justify-center">
-                  <QrCode className="w-8 h-8 text-primary" />
+                <div className="w-14 h-14 bg-primary-foreground rounded-2xl flex items-center justify-center shadow-elevation-3">
+                  <QrCode className="w-9 h-9 text-primary" />
                 </div>
               </div>
               
               <div className="grid grid-cols-2 gap-4 text-sm">
                 <div>
                   <p className="text-xs opacity-70">เลขสมาชิก</p>
-                  <p className="font-mono">M-2024-001234</p>
+                  <p className="font-mono font-medium">M-2024-001234</p>
                 </div>
                 <div>
                   <p className="text-xs opacity-70">แผนประกัน</p>
-                  <p>Gold Plan</p>
+                  <p className="font-medium">Gold Plan</p>
                 </div>
               </div>
               
-              <div className="mt-4 pt-3 border-t border-white/20 flex justify-between items-center">
+              <div className="mt-5 pt-4 border-t border-primary-foreground/20 flex justify-between items-center">
                 <div className="text-xs">
                   <span className="opacity-70">หมดอายุ: </span>
-                  <span>31 ธ.ค. 2567</span>
+                  <span className="font-medium">31 ธ.ค. 2567</span>
                 </div>
-                <Badge className="bg-white/20 text-white hover:bg-white/30">
+                <Badge className="bg-primary-foreground/20 text-primary-foreground hover:bg-primary-foreground/30 border-0">
                   Active
                 </Badge>
               </div>
@@ -225,39 +225,39 @@ export default function EmployeeDashboard() {
         {/* Quick Actions */}
         <div className="grid grid-cols-3 gap-3">
           <Button
-            variant="fluent-secondary"
-            className="flex-col h-auto py-4 gap-2"
+            variant="secondary"
+            className="flex-col h-auto py-5 gap-3 rounded-2xl"
           >
-            <div className="w-10 h-10 rounded-md bg-primary/10 flex items-center justify-center">
-              <CreditCard className="w-5 h-5 text-primary" />
+            <div className="w-12 h-12 rounded-2xl bg-primary/15 flex items-center justify-center">
+              <CreditCard className="w-6 h-6 text-primary" />
             </div>
-            <span className="text-xs">แสดงบัตร</span>
+            <span className="text-xs font-medium">แสดงบัตร</span>
           </Button>
           <Button
-            variant="fluent-secondary"
-            className="flex-col h-auto py-4 gap-2"
+            variant="secondary"
+            className="flex-col h-auto py-5 gap-3 rounded-2xl"
           >
-            <div className="w-10 h-10 rounded-md bg-success/10 flex items-center justify-center">
-              <Camera className="w-5 h-5 text-success" />
+            <div className="w-12 h-12 rounded-2xl bg-success/15 flex items-center justify-center">
+              <Camera className="w-6 h-6 text-success" />
             </div>
-            <span className="text-xs">เบิกเงินสด</span>
+            <span className="text-xs font-medium">เบิกเงินสด</span>
           </Button>
           <Button
-            variant="fluent-secondary"
-            className="flex-col h-auto py-4 gap-2"
+            variant="secondary"
+            className="flex-col h-auto py-5 gap-3 rounded-2xl"
           >
-            <div className="w-10 h-10 rounded-md bg-warning/10 flex items-center justify-center">
-              <History className="w-5 h-5 text-warning" />
+            <div className="w-12 h-12 rounded-2xl bg-warning/15 flex items-center justify-center">
+              <History className="w-6 h-6 text-warning" />
             </div>
-            <span className="text-xs">ประวัติ</span>
+            <span className="text-xs font-medium">ประวัติ</span>
           </Button>
         </div>
 
         {/* Wallet Summary */}
-        <div className="space-y-3">
+        <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="font-semibold">วงเงินของฉัน</h2>
-            <Button variant="ghost" size="sm" className="text-primary gap-1">
+            <h2 className="font-bold text-lg">วงเงินของฉัน</h2>
+            <Button variant="text" size="sm" className="text-primary gap-1">
               ดูทั้งหมด
               <ChevronRight className="w-4 h-4" />
             </Button>
@@ -269,11 +269,11 @@ export default function EmployeeDashboard() {
         </div>
 
         {/* Recent Claims */}
-        <Card variant="fluent">
+        <Card variant="elevated">
           <CardHeader className="pb-3">
             <div className="flex items-center justify-between">
               <CardTitle className="text-base">ธุรกรรมล่าสุด</CardTitle>
-              <Button variant="ghost" size="sm" className="text-primary">
+              <Button variant="text" size="sm" className="text-primary">
                 ดูทั้งหมด
               </Button>
             </div>
@@ -307,21 +307,21 @@ export default function EmployeeDashboard() {
             ].map((item, idx) => (
               <div
                 key={idx}
-                className="flex items-center justify-between p-3 rounded-md bg-muted/50"
+                className="flex items-center justify-between p-4 rounded-2xl bg-secondary/50"
               >
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-md bg-primary/10 flex items-center justify-center">
-                    <item.icon className="w-4 h-4 text-primary" />
+                  <div className="w-11 h-11 rounded-2xl bg-primary/15 flex items-center justify-center">
+                    <item.icon className="w-5 h-5 text-primary" />
                   </div>
                   <div>
-                    <p className="text-sm font-medium">{item.hospital}</p>
+                    <p className="text-sm font-semibold">{item.hospital}</p>
                     <p className="text-xs text-muted-foreground">
                       {item.date} • {item.type}
                     </p>
                   </div>
                 </div>
                 <div className="text-right">
-                  <p className="text-sm font-medium">
+                  <p className="text-sm font-bold">
                     ฿{item.amount.toLocaleString()}
                   </p>
                   <Badge variant="approved" className="text-[10px]">
@@ -335,7 +335,7 @@ export default function EmployeeDashboard() {
       </main>
 
       {/* Bottom Navigation */}
-      <nav className="fixed bottom-0 left-0 right-0 bg-card border-t safe-area-inset-bottom">
+      <nav className="fixed bottom-0 left-0 right-0 bg-card border-t shadow-elevation-3 safe-area-inset-bottom">
         <div className="max-w-lg mx-auto grid grid-cols-4 gap-1 p-2">
           {[
             { icon: Heart, label: "หน้าหลัก", active: true },
@@ -346,12 +346,12 @@ export default function EmployeeDashboard() {
             <Button
               key={item.label}
               variant="ghost"
-              className={`flex-col h-auto py-2 gap-1 ${
-                item.active ? "text-primary" : "text-muted-foreground"
+              className={`flex-col h-auto py-2.5 gap-1 rounded-2xl ${
+                item.active ? "text-primary bg-primary/10" : "text-muted-foreground"
               }`}
             >
-              <item.icon className="w-5 h-5" />
-              <span className="text-[10px]">{item.label}</span>
+              <item.icon className="w-6 h-6" />
+              <span className="text-[11px] font-medium">{item.label}</span>
             </Button>
           ))}
         </div>

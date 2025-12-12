@@ -32,7 +32,7 @@ export function WalletCard({ wallet }: WalletCardProps) {
   const isMedium = availablePercentage >= 20 && availablePercentage < 50;
 
   return (
-    <Card variant="fluent" className="overflow-hidden">
+    <Card variant="elevated" className="overflow-hidden">
       <CardHeader className="pb-2">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -53,7 +53,7 @@ export function WalletCard({ wallet }: WalletCardProps) {
       </CardHeader>
       <CardContent className="space-y-4">
         {/* Balance Display */}
-        <div className="text-center py-3 bg-muted/30 rounded-md">
+        <div className="text-center py-4 bg-secondary/50 rounded-2xl">
           <p className="text-sm text-muted-foreground mb-1">วงเงินคงเหลือ</p>
           <p
             className={cn(
@@ -69,7 +69,7 @@ export function WalletCard({ wallet }: WalletCardProps) {
 
         {/* Progress Bar */}
         <div className="space-y-2">
-          <div className="relative h-2 rounded-full bg-muted overflow-hidden">
+          <div className="relative h-3 rounded-full bg-secondary overflow-hidden">
             <div
               className="absolute inset-y-0 left-0 bg-muted-foreground/40 rounded-full"
               style={{ width: `${usedPercentage}%` }}
@@ -121,18 +121,18 @@ export function WalletCard({ wallet }: WalletCardProps) {
         </div>
 
         {/* Details */}
-        <div className="grid grid-cols-3 gap-2 pt-2 border-t text-center">
+        <div className="grid grid-cols-3 gap-2 pt-3 border-t text-center">
           <div>
             <p className="text-xs text-muted-foreground">วงเงินทั้งหมด</p>
-            <p className="text-sm font-medium">฿{formatCurrency(wallet.totalLimit)}</p>
+            <p className="text-sm font-semibold">฿{formatCurrency(wallet.totalLimit)}</p>
           </div>
           <div>
             <p className="text-xs text-muted-foreground">ใช้ไปแล้ว</p>
-            <p className="text-sm font-medium">฿{formatCurrency(wallet.usedAmount)}</p>
+            <p className="text-sm font-semibold">฿{formatCurrency(wallet.usedAmount)}</p>
           </div>
           <div>
             <p className="text-xs text-muted-foreground">จองไว้</p>
-            <p className="text-sm font-medium">฿{formatCurrency(wallet.reservedAmount)}</p>
+            <p className="text-sm font-semibold">฿{formatCurrency(wallet.reservedAmount)}</p>
           </div>
         </div>
       </CardContent>
