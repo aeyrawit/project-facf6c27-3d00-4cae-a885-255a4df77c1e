@@ -70,21 +70,21 @@ const mockClaims: Claim[] = [
 export default function HospitalDashboard() {
   return (
     <PortalLayout portalType="hospital">
-      <div className="space-y-4 animate-fade-in">
+      <div className="space-y-6 animate-fade-in">
         {/* Page Header */}
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-xl font-semibold">แดชบอร์ด</h1>
+            <h1 className="text-2xl font-bold">แดชบอร์ด</h1>
             <p className="text-sm text-muted-foreground">
               โรงพยาบาลกรุงเทพ • วันที่ 15 ม.ค. 2567
             </p>
           </div>
-          <div className="flex gap-2">
-            <Button variant="fluent-secondary" className="gap-2">
+          <div className="flex gap-3">
+            <Button variant="tonal" className="gap-2">
               <Search className="w-4 h-4" />
               ตรวจสอบสิทธิ์
             </Button>
-            <Button variant="fluent" className="gap-2">
+            <Button variant="filled" className="gap-2">
               <FileText className="w-4 h-4" />
               ส่งเคลมใหม่
             </Button>
@@ -92,7 +92,7 @@ export default function HospitalDashboard() {
         </div>
 
         {/* Stats Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
           <StatsCard
             title="เคลมวันนี้"
             value="24"
@@ -123,20 +123,20 @@ export default function HospitalDashboard() {
         </div>
 
         {/* Quick Actions & Alerts */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
           {/* Pending Pre-auth Alert */}
-          <Card variant="fluent" className="lg:col-span-2">
+          <Card variant="elevated" className="lg:col-span-2">
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between">
                 <CardTitle className="text-base flex items-center gap-2">
-                  <AlertCircle className="w-4 h-4 text-warning" />
+                  <AlertCircle className="w-5 h-5 text-warning" />
                   เคสรอดำเนินการ
                 </CardTitle>
                 <Badge variant="warning">5 เคส</Badge>
               </div>
             </CardHeader>
             <CardContent>
-              <div className="space-y-2">
+              <div className="space-y-3">
                 {[
                   { id: "PA-001", name: "สมศักดิ์ วงศ์สกุล", time: "2 ชม.", type: "IPD", urgent: true },
                   { id: "PA-002", name: "มานี มั่งมี", time: "4 ชม.", type: "IPD", urgent: false },
@@ -144,26 +144,26 @@ export default function HospitalDashboard() {
                 ].map((item) => (
                   <div
                     key={item.id}
-                    className="flex items-center justify-between p-3 rounded-md bg-muted/50 hover:bg-muted transition-colors"
+                    className="flex items-center justify-between p-4 rounded-2xl bg-secondary/50 hover:bg-secondary transition-colors"
                   >
                     <div className="flex items-center gap-3">
                       <div className="flex flex-col">
-                        <span className="text-sm font-medium">{item.name}</span>
+                        <span className="text-sm font-semibold">{item.name}</span>
                         <span className="text-xs text-muted-foreground">
                           {item.id} • {item.type}
                         </span>
                       </div>
                     </div>
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-3">
                       <span
-                        className={`text-xs flex items-center gap-1 ${
+                        className={`text-xs flex items-center gap-1 font-medium ${
                           item.urgent ? "text-destructive" : "text-muted-foreground"
                         }`}
                       >
-                        <Clock className="w-3 h-3" />
+                        <Clock className="w-3.5 h-3.5" />
                         {item.time}
                       </span>
-                      <Button variant="ghost" size="sm" className="h-7">
+                      <Button variant="text" size="sm">
                         ดูรายละเอียด
                         <ArrowRight className="w-3 h-3 ml-1" />
                       </Button>
@@ -175,26 +175,26 @@ export default function HospitalDashboard() {
           </Card>
 
           {/* Today's Summary */}
-          <Card variant="fluent">
+          <Card variant="elevated">
             <CardHeader className="pb-3">
               <CardTitle className="text-base">สรุปวันนี้</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-              <div className="flex items-center justify-between py-2 border-b">
+              <div className="flex items-center justify-between py-3 border-b">
                 <span className="text-sm text-muted-foreground">ตรวจสอบสิทธิ์</span>
-                <span className="text-sm font-semibold">156 ครั้ง</span>
+                <span className="text-sm font-bold">156 ครั้ง</span>
               </div>
-              <div className="flex items-center justify-between py-2 border-b">
+              <div className="flex items-center justify-between py-3 border-b">
                 <span className="text-sm text-muted-foreground">OPD Transactions</span>
-                <span className="text-sm font-semibold">89 รายการ</span>
+                <span className="text-sm font-bold">89 รายการ</span>
               </div>
-              <div className="flex items-center justify-between py-2 border-b">
+              <div className="flex items-center justify-between py-3 border-b">
                 <span className="text-sm text-muted-foreground">IPD Admissions</span>
-                <span className="text-sm font-semibold">12 ราย</span>
+                <span className="text-sm font-bold">12 ราย</span>
               </div>
-              <div className="flex items-center justify-between py-2">
+              <div className="flex items-center justify-between py-3">
                 <span className="text-sm text-muted-foreground">ยอดรวมวันนี้</span>
-                <span className="text-sm font-semibold text-primary">฿485,200</span>
+                <span className="text-lg font-bold text-primary">฿485,200</span>
               </div>
             </CardContent>
           </Card>

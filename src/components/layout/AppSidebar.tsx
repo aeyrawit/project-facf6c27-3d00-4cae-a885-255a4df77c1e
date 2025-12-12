@@ -9,17 +9,14 @@ import {
   Settings,
   Users,
   BarChart3,
-  Bell,
   CreditCard,
-  Building2,
-  UserCircle,
   ChevronLeft,
   ChevronRight,
-  Shield,
   Wallet,
   FileCheck,
   AlertCircle,
   HeartPulse,
+  Shield,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -98,22 +95,22 @@ export function AppSidebar({ portalType }: SidebarProps) {
   return (
     <aside
       className={cn(
-        "flex flex-col h-screen bg-sidebar text-sidebar-foreground border-r border-sidebar-border transition-all duration-200",
-        collapsed ? "w-16" : "w-60"
+        "flex flex-col h-screen bg-card border-r border-border transition-all duration-300",
+        collapsed ? "w-20" : "w-64"
       )}
     >
       {/* Header */}
-      <div className="flex items-center h-14 px-4 border-b border-sidebar-border">
+      <div className="flex items-center h-16 px-4 border-b border-border">
         <div className={cn("flex items-center gap-3", collapsed && "justify-center w-full")}>
-          <div className={cn("w-8 h-8 rounded-md flex items-center justify-center", portalColors[portalType])}>
-            <Building2 className="w-4 h-4 text-white" />
+          <div className={cn("w-10 h-10 rounded-2xl flex items-center justify-center shadow-elevation-2", portalColors[portalType])}>
+            <Shield className="w-5 h-5 text-primary-foreground" />
           </div>
           {!collapsed && (
             <div className="flex flex-col">
-              <span className="text-sm font-semibold text-sidebar-foreground">
+              <span className="text-sm font-bold">
                 {config.title}
               </span>
-              <span className="text-xs text-sidebar-foreground/60">
+              <span className="text-xs text-muted-foreground">
                 BenefitCare
               </span>
             </div>
@@ -122,7 +119,7 @@ export function AppSidebar({ portalType }: SidebarProps) {
       </div>
 
       {/* Navigation */}
-      <nav className="flex-1 overflow-y-auto py-2 px-2 fluent-scrollbar">
+      <nav className="flex-1 overflow-y-auto py-4 px-3 custom-scrollbar">
         <ul className="space-y-1">
           {config.items.map((item) => {
             const isActive = location.pathname === item.href;
@@ -131,25 +128,22 @@ export function AppSidebar({ portalType }: SidebarProps) {
                 <NavLink
                   to={item.href}
                   className={cn(
-                    "flex items-center gap-3 px-3 py-2 rounded-md text-sm transition-colors",
-                    "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
-                    isActive && "bg-sidebar-accent text-sidebar-primary",
-                    collapsed && "justify-center px-2"
+                    "flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-medium transition-all",
+                    "hover:bg-secondary",
+                    isActive && "bg-primary/15 text-primary",
+                    collapsed && "justify-center px-3"
                   )}
                 >
-                  <item.icon className={cn("w-4 h-4 shrink-0", isActive && "text-sidebar-primary")} />
+                  <item.icon className={cn("w-5 h-5 shrink-0", isActive && "text-primary")} />
                   {!collapsed && (
                     <>
                       <span className="flex-1">{item.title}</span>
                       {item.badge && (
-                        <Badge variant="destructive" className="h-5 min-w-5 text-[10px]">
+                        <Badge variant="filled-destructive" className="h-5 min-w-5 text-[10px]">
                           {item.badge}
                         </Badge>
                       )}
                     </>
-                  )}
-                  {collapsed && item.badge && (
-                    <span className="absolute top-0 right-0 w-2 h-2 bg-destructive rounded-full" />
                   )}
                 </NavLink>
               </li>
@@ -159,21 +153,18 @@ export function AppSidebar({ portalType }: SidebarProps) {
       </nav>
 
       {/* Footer */}
-      <div className="border-t border-sidebar-border p-2">
+      <div className="border-t border-border p-3">
         <Button
           variant="ghost"
           size="sm"
           onClick={() => setCollapsed(!collapsed)}
-          className={cn(
-            "w-full text-sidebar-foreground/70 hover:text-sidebar-foreground hover:bg-sidebar-accent",
-            collapsed && "px-2"
-          )}
+          className={cn("w-full rounded-2xl", collapsed && "px-3")}
         >
           {collapsed ? (
-            <ChevronRight className="w-4 h-4" />
+            <ChevronRight className="w-5 h-5" />
           ) : (
             <>
-              <ChevronLeft className="w-4 h-4 mr-2" />
+              <ChevronLeft className="w-5 h-5 mr-2" />
               <span>ย่อเมนู</span>
             </>
           )}
