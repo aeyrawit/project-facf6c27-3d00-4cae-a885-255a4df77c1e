@@ -66,17 +66,17 @@ function getSLAStatus(deadline?: string): { text: string; isUrgent: boolean } | 
 
 export function ClaimTable({ claims, title = "เคลมล่าสุด", showSLA = false }: ClaimTableProps) {
   return (
-    <Card variant="elevated">
+    <Card variant="fluent">
       <CardHeader className="pb-3">
         <div className="flex items-center justify-between">
           <CardTitle className="text-base">{title}</CardTitle>
-          <Button variant="text" size="sm" className="text-primary">
+          <Button variant="ghost" size="sm" className="text-primary">
             ดูทั้งหมด
           </Button>
         </div>
       </CardHeader>
       <CardContent className="p-0">
-        <Table>
+        <Table className="compact-table">
           <TableHeader>
             <TableRow>
               <TableHead className="w-24">เลขเคลม</TableHead>
@@ -95,7 +95,7 @@ export function ClaimTable({ claims, title = "เคลมล่าสุด", s
               const sla = showSLA ? getSLAStatus(claim.slaDeadline) : null;
               
               return (
-                <TableRow key={claim.id} className="hover:bg-secondary/50">
+                <TableRow key={claim.id} className="hover:bg-muted/50">
                   <TableCell className="font-mono text-xs">
                     {claim.claimNumber}
                   </TableCell>

@@ -20,21 +20,21 @@ import {
 export default function HRDashboard() {
   return (
     <PortalLayout portalType="hr">
-      <div className="space-y-6 animate-fade-in">
+      <div className="space-y-4 animate-fade-in">
         {/* Page Header */}
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-bold">HR Dashboard</h1>
+            <h1 className="text-xl font-semibold">HR Dashboard</h1>
             <p className="text-sm text-muted-foreground">
               บริษัท ABC จำกัด (มหาชน) • วันที่ 15 ม.ค. 2567
             </p>
           </div>
-          <div className="flex gap-3">
-            <Button variant="tonal" className="gap-2">
+          <div className="flex gap-2">
+            <Button variant="fluent-secondary" className="gap-2">
               <Download className="w-4 h-4" />
               Export รายงาน
             </Button>
-            <Button variant="filled" className="gap-2">
+            <Button variant="fluent" className="gap-2">
               <UserPlus className="w-4 h-4" />
               เพิ่มพนักงาน
             </Button>
@@ -42,7 +42,7 @@ export default function HRDashboard() {
         </div>
 
         {/* Stats Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           <StatsCard
             title="พนักงานทั้งหมด"
             value="1,245"
@@ -74,21 +74,21 @@ export default function HRDashboard() {
         </div>
 
         {/* Main Content */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
           {/* Usage by Department */}
-          <Card variant="elevated" className="lg:col-span-2">
+          <Card variant="fluent" className="lg:col-span-2">
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between">
                 <CardTitle className="text-base flex items-center gap-2">
-                  <BarChart3 className="w-5 h-5" />
+                  <BarChart3 className="w-4 h-4" />
                   การใช้สิทธิ์ตามแผนก
                 </CardTitle>
-                <Button variant="text" size="sm">
+                <Button variant="ghost" size="sm">
                   ดูรายละเอียด
                 </Button>
               </div>
             </CardHeader>
-            <CardContent className="space-y-5">
+            <CardContent className="space-y-4">
               {[
                 { dept: "ฝ่ายขาย", employees: 320, usage: 85, amount: "฿1.2M" },
                 { dept: "ฝ่ายผลิต", employees: 450, usage: 72, amount: "฿980K" },
@@ -100,14 +100,14 @@ export default function HRDashboard() {
                   <div className="flex items-center justify-between text-sm">
                     <div className="flex items-center gap-2">
                       <Building2 className="w-4 h-4 text-muted-foreground" />
-                      <span className="font-semibold">{item.dept}</span>
+                      <span className="font-medium">{item.dept}</span>
                       <span className="text-muted-foreground">
                         ({item.employees} คน)
                       </span>
                     </div>
                     <div className="flex items-center gap-4">
                       <span className="text-muted-foreground">{item.usage}%</span>
-                      <span className="font-bold w-20 text-right">{item.amount}</span>
+                      <span className="font-medium w-20 text-right">{item.amount}</span>
                     </div>
                   </div>
                   <Progress value={item.usage} className="h-2" />
@@ -117,9 +117,9 @@ export default function HRDashboard() {
           </Card>
 
           {/* Right Sidebar */}
-          <div className="space-y-5">
+          <div className="space-y-4">
             {/* Recent Activity */}
-            <Card variant="elevated">
+            <Card variant="fluent">
               <CardHeader className="pb-3">
                 <CardTitle className="text-base">กิจกรรมล่าสุด</CardTitle>
               </CardHeader>
@@ -130,32 +130,32 @@ export default function HRDashboard() {
                     name: "สมหญิง รักเรียน",
                     time: "10 นาทีที่แล้ว",
                     icon: UserPlus,
-                    color: "text-success bg-success/15",
+                    color: "text-success",
                   },
                   {
                     action: "ลาออก",
                     name: "ชาย มั่นคง",
                     time: "2 ชม.ที่แล้ว",
                     icon: UserMinus,
-                    color: "text-destructive bg-destructive/15",
+                    color: "text-destructive",
                   },
                   {
                     action: "อนุมัติเอกสารครอบครัว",
                     name: "วิภา แสงทอง",
                     time: "5 ชม.ที่แล้ว",
                     icon: FileText,
-                    color: "text-primary bg-primary/15",
+                    color: "text-primary",
                   },
                 ].map((item, idx) => (
                   <div
                     key={idx}
-                    className="flex items-start gap-3 p-3 rounded-2xl hover:bg-secondary/50 transition-colors"
+                    className="flex items-start gap-3 p-2 rounded-md hover:bg-muted/50"
                   >
-                    <div className={`p-2 rounded-xl ${item.color}`}>
-                      <item.icon className="w-4 h-4" />
+                    <div className={`p-1.5 rounded-md bg-muted ${item.color}`}>
+                      <item.icon className="w-3.5 h-3.5" />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-semibold truncate">{item.action}</p>
+                      <p className="text-sm font-medium truncate">{item.action}</p>
                       <p className="text-xs text-muted-foreground">{item.name}</p>
                     </div>
                     <span className="text-xs text-muted-foreground whitespace-nowrap">
@@ -167,7 +167,7 @@ export default function HRDashboard() {
             </Card>
 
             {/* Top Diseases */}
-            <Card variant="elevated">
+            <Card variant="fluent">
               <CardHeader className="pb-3">
                 <CardTitle className="text-base">โรคยอดนิยม</CardTitle>
               </CardHeader>
@@ -184,7 +184,7 @@ export default function HRDashboard() {
                     className="flex items-center justify-between"
                   >
                     <div className="flex items-center gap-2">
-                      <span className={`w-3 h-3 rounded-full ${item.color}`} />
+                      <span className={`w-2 h-2 rounded-full ${item.color}`} />
                       <span className="text-sm">{item.disease}</span>
                     </div>
                     <Badge variant="secondary">{item.count} ครั้ง</Badge>
@@ -194,22 +194,22 @@ export default function HRDashboard() {
             </Card>
 
             {/* Upcoming Events */}
-            <Card variant="elevated">
+            <Card variant="fluent">
               <CardHeader className="pb-3">
                 <CardTitle className="text-base flex items-center gap-2">
-                  <Calendar className="w-5 h-5" />
+                  <Calendar className="w-4 h-4" />
                   กำหนดการ
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-3">
-                <div className="p-4 rounded-2xl bg-primary/10 border border-primary/20">
-                  <p className="text-sm font-semibold">ต่อสัญญาประกันกลุ่ม</p>
+                <div className="p-3 rounded-md bg-primary/5 border border-primary/20">
+                  <p className="text-sm font-medium">ต่อสัญญาประกันกลุ่ม</p>
                   <p className="text-xs text-muted-foreground mt-1">
                     หมดอายุ: 31 มี.ค. 2567
                   </p>
                 </div>
-                <div className="p-4 rounded-2xl bg-warning/10 border border-warning/20">
-                  <p className="text-sm font-semibold">ตรวจสุขภาพประจำปี</p>
+                <div className="p-3 rounded-md bg-warning/5 border border-warning/20">
+                  <p className="text-sm font-medium">ตรวจสุขภาพประจำปี</p>
                   <p className="text-xs text-muted-foreground mt-1">
                     15-28 ก.พ. 2567
                   </p>
