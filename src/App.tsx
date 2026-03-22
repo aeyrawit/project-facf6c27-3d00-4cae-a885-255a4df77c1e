@@ -27,6 +27,7 @@ const App = () => (
           <Route path="/hospital/*" element={<HospitalDashboard />} />
           {/* Back Office Portal */}
           <Route path="/backoffice" element={<BackofficeDashboard />} />
+          <Route path="/backoffice/members" element={<MemberSearch />} />
           <Route path="/backoffice/*" element={<BackofficeDashboard />} />
           {/* HR Portal */}
           <Route path="/hr" element={<HRDashboard />} />

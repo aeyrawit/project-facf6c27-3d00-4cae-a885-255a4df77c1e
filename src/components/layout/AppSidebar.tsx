@@ -53,6 +53,7 @@ const portalConfigs: Record<PortalType, { title: string; items: NavItem[] }> = {
     title: "Back Office",
     items: [
       { title: "แดชบอร์ด", href: "/backoffice", icon: LayoutDashboard },
+      { title: "ค้นหาสมาชิก", href: "/backoffice/members", icon: Search },
       { title: "เคสรออนุมัติ", href: "/backoffice/pending", icon: AlertCircle, badge: 12 },
       { title: "พิจารณาเคลม", href: "/backoffice/adjudication", icon: FileCheck },
       { title: "ตั้งค่าแผน", href: "/backoffice/plans", icon: Shield },
