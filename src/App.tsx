@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import HospitalDashboard from "./pages/hospital/HospitalDashboard";
 import CheckEligibility from "./pages/hospital/CheckEligibility";
+import OPDTransaction from "./pages/hospital/OPDTransaction";
 import BackofficeDashboard from "./pages/backoffice/BackofficeDashboard";
 import MemberSearch from "./pages/backoffice/MemberSearch";
 import HRDashboard from "./pages/hr/HRDashboard";
