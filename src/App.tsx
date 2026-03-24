@@ -7,6 +7,7 @@ import Index from "./pages/Index";
 import HospitalDashboard from "./pages/hospital/HospitalDashboard";
 import CheckEligibility from "./pages/hospital/CheckEligibility";
 import OPDTransaction from "./pages/hospital/OPDTransaction";
+import IPDPreAuth from "./pages/hospital/IPDPreAuth";
 import BackofficeDashboard from "./pages/backoffice/BackofficeDashboard";
 import MemberSearch from "./pages/backoffice/MemberSearch";
 import HRDashboard from "./pages/hr/HRDashboard";
@@ -27,7 +28,8 @@ const App = () => (
           <Route path="/hospital" element={<HospitalDashboard />} />
           <Route path="/hospital/eligibility" element={<CheckEligibility />} />
           <Route path="/hospital/opd" element={<OPDTransaction />} />
-          <Route path="/hospital/*" element={<HospitalDashboard />} />
+           <Route path="/hospital/ipd" element={<IPDPreAuth />} />
+           <Route path="/hospital/*" element={<HospitalDashboard />} />
           {/* Back Office Portal */}
           <Route path="/backoffice" element={<BackofficeDashboard />} />
           <Route path="/backoffice/members" element={<MemberSearch />} />
