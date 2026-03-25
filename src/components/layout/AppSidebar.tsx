@@ -43,8 +43,6 @@ const portalConfigs: Record<PortalType, { title: string; items: NavItem[] }> = {
     items: [
       { title: "แดชบอร์ด", href: "/hospital", icon: LayoutDashboard },
       { title: "ตรวจสอบสิทธิ์", href: "/hospital/eligibility", icon: Search },
-      { title: "OPD", href: "/hospital/opd", icon: HeartPulse },
-      { title: "IPD / Pre-auth", href: "/hospital/ipd", icon: ClipboardList, badge: 3 },
       { title: "ส่งเคลม", href: "/hospital/claims", icon: FileText },
       { title: "ตั้งค่า", href: "/hospital/settings", icon: Settings },
     ],
