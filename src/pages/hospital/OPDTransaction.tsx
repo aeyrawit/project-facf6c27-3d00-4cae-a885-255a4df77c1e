@@ -118,9 +118,20 @@ const formatCurrency = (n: number) =>
   new Intl.NumberFormat("th-TH", { style: "currency", currency: "THB", minimumFractionDigits: 0 }).format(n);
 
 export default function OPDTransaction() {
+  const [searchParams] = useSearchParams();
   // Search
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedMember, setSelectedMember] = useState<MemberOPD | null>(null);
+
+  // Auto-search from query param
+  useEffect(() => {
+    const nid = searchParams.get("nationalId");
+    if (nid) {
+      setSearchQuery(nid);
+      const found = mockMemberDB.find((m) => m.nationalId === nid);
+      if (found) setSelectedMember(found);
+    }
+  }, [searchParams]);
 
   // Form
   const [icdCode, setIcdCode] = useState("");
