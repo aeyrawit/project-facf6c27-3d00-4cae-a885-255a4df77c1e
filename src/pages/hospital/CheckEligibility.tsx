@@ -117,6 +117,7 @@ const mockPlan: BenefitPlan = {
 };
 
 export default function CheckEligibility() {
+  const navigate = useNavigate();
   const [nationalId, setNationalId] = useState("");
   const [isSearching, setIsSearching] = useState(false);
   const [searchResult, setSearchResult] = useState<Member | null>(null);
