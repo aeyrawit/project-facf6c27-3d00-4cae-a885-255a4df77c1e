@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 import { PortalLayout } from "@/components/layout/PortalLayout";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -108,8 +109,20 @@ const mockMember = {
 };
 
 const IPDPreAuth = () => {
+  const [searchParams] = useSearchParams();
   const [searchId, setSearchId] = useState("");
   const [member, setMember] = useState<typeof mockMember | null>(null);
+
+  // Auto-search from query param
+  useEffect(() => {
+    const nid = searchParams.get("nationalId");
+    if (nid) {
+      setSearchId(nid);
+      if (nid === "1100700123456" || nid.length === 13) {
+        setMember(mockMember);
+      }
+    }
+  }, [searchParams]);
   const [selectedIcd, setSelectedIcd] = useState("");
   const [icdSearch, setIcdSearch] = useState("");
   const [diagnosis, setDiagnosis] = useState("");

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { PortalLayout } from "@/components/layout/PortalLayout";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -116,6 +117,7 @@ const mockPlan: BenefitPlan = {
 };
 
 export default function CheckEligibility() {
+  const navigate = useNavigate();
   const [nationalId, setNationalId] = useState("");
   const [isSearching, setIsSearching] = useState(false);
   const [searchResult, setSearchResult] = useState<Member | null>(null);
@@ -447,11 +449,18 @@ export default function CheckEligibility() {
 
                   {/* Actions */}
                   <div className="flex gap-3">
-                    <Button className="flex-1">
+                    <Button
+                      className="flex-1"
+                      onClick={() => navigate(`/hospital/opd?nationalId=${searchResult.nationalId}`)}
+                    >
                       <FileText className="w-4 h-4 mr-2" />
                       บันทึกการรักษา OPD
                     </Button>
-                    <Button variant="outline" className="flex-1">
+                    <Button
+                      variant="outline"
+                      className="flex-1"
+                      onClick={() => navigate(`/hospital/ipd?nationalId=${searchResult.nationalId}`)}
+                    >
                       <ClipboardList className="w-4 h-4 mr-2" />
                       ขอ Pre-auth IPD
                     </Button>
