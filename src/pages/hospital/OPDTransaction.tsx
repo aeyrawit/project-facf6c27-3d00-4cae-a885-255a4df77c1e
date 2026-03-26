@@ -70,20 +70,20 @@ interface MemberOPD {
 
 const mockMemberDB: MemberOPD[] = [
   {
-    id: "M001", employeeId: "EMP-001", firstName: "สมศักดิ์", lastName: "วงศ์สกุล",
-    nationalId: "1100100123456", planName: "แผน Platinum", status: "ACTIVE",
+    id: "M001", employeeId: "EMP-001", firstName: "สมชาย", lastName: "ใจดี",
+    nationalId: "1234567890123", planName: "แผน Platinum", status: "ACTIVE",
     opdLimit: 30000, opdUsed: 8500, opdPerVisit: 3000, maxVisitsPerYear: 30, usedVisits: 5,
     lastVisitDate: "2024-01-10", lastVisitHospital: "รพ.กรุงเทพ",
   },
   {
-    id: "M002", employeeId: "EMP-002", firstName: "มานะ", lastName: "ตั้งใจ",
-    nationalId: "1100200234567", planName: "แผน Gold", status: "ACTIVE",
+    id: "M002", employeeId: "EMP-002", firstName: "สมหญิง", lastName: "ใจดี",
+    nationalId: "1234567890124", planName: "แผน Platinum", status: "ACTIVE",
     opdLimit: 20000, opdUsed: 18500, opdPerVisit: 2000, maxVisitsPerYear: 20, usedVisits: 18,
     lastVisitDate: "2024-01-14", lastVisitHospital: "รพ.รามา",
   },
   {
-    id: "M003", employeeId: "EMP-003", firstName: "สุดา", lastName: "รักดี",
-    nationalId: "1100300345678", planName: "แผน Silver", status: "ACTIVE",
+    id: "M003", employeeId: "EMP-003", firstName: "น้องน้อย", lastName: "ใจดี",
+    nationalId: "1234567890125", planName: "แผน Platinum", status: "ACTIVE",
     opdLimit: 15000, opdUsed: 15000, opdPerVisit: 1500, maxVisitsPerYear: 20, usedVisits: 20,
   },
 ];
