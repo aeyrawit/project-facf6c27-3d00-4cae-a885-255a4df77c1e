@@ -10,6 +10,7 @@ import OPDTransaction from "./pages/hospital/OPDTransaction";
 import IPDPreAuth from "./pages/hospital/IPDPreAuth";
 import BackofficeDashboard from "./pages/backoffice/BackofficeDashboard";
 import MemberSearch from "./pages/backoffice/MemberSearch";
+import ClaimWizard from "./pages/backoffice/ClaimWizard";
 import HRDashboard from "./pages/hr/HRDashboard";
 import EmployeeDashboard from "./pages/employee/EmployeeDashboard";
 import NotFound from "./pages/NotFound";
