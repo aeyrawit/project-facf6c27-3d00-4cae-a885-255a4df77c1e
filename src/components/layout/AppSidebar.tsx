@@ -59,6 +59,7 @@ const portalConfigs: Record<PortalType, { title: string; items: NavItem[] }> = {
       { title: "ตรวจจับทุจริต", href: "/backoffice/fraud", icon: AlertCircle },
       { title: "รายงาน", href: "/backoffice/reports", icon: BarChart3 },
       { title: "ตั้งค่า", href: "/backoffice/settings", icon: Settings },
+      { title: "Design System", href: "/backoffice/design-system", icon: HeartPulse },
     ],
   },
   hr: {
