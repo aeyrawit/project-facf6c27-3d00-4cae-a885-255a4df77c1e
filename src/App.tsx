@@ -11,6 +11,7 @@ import IPDPreAuth from "./pages/hospital/IPDPreAuth";
 import BackofficeDashboard from "./pages/backoffice/BackofficeDashboard";
 import MemberSearch from "./pages/backoffice/MemberSearch";
 import ClaimWizard from "./pages/backoffice/ClaimWizard";
+import DesignSystem from "./pages/backoffice/DesignSystem";
 import HRDashboard from "./pages/hr/HRDashboard";
 import EmployeeDashboard from "./pages/employee/EmployeeDashboard";
 import NotFound from "./pages/NotFound";
@@ -35,6 +36,7 @@ const App = () => (
           <Route path="/backoffice" element={<BackofficeDashboard />} />
           <Route path="/backoffice/members" element={<MemberSearch />} />
           <Route path="/backoffice/claim-wizard" element={<ClaimWizard />} />
+          <Route path="/backoffice/design-system" element={<DesignSystem />} />
           <Route path="/backoffice/*" element={<BackofficeDashboard />} />
           {/* HR Portal */}
           <Route path="/hr" element={<HRDashboard />} />
